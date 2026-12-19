@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Kerala &amp; Kanyakumari NYE Trip Itinerary (Dec 25 – Jan 2)</title>
+<style>
+  :root {
+    --bg: #0b1111;
+    --card: #131c1b;
+    --card-header: #172322;
+    --text: #e6f0ee;
+    --muted: #8da6a1;
+    --border: #243634;
+    --accent: #2dd4bf;
+    --accent-btn: #0d9488;
+    --accent-light: rgba(45, 212, 191, 0.14);
+    --accent-dark: #5eead4;
+    --warn: #fcd34d;
+    --warn-bg: rgba(245, 158, 11, 0.14);
+    --warn-border: rgba(245, 158, 11, 0.3);
+    --done: #5c706c;
+    --input-bg: #0e1615;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.38);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+    padding-bottom: 48px;
+  }
+  header {
+    background: linear-gradient(135deg, #0d2b29, #11423e);
+    color: #f0fdfa;
+    padding: 18px 16px 14px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid #1e4d48;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+  h1 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+  }
+  .subtitle {
+    font-size: 0.78rem;
+    color: #b7d7d2;
+    margin-top: 2px;
+  }
+  .btn-save {
+    background: rgba(45, 212, 191, 0.16);
+    color: #ccfbf1;
+    border: 1px solid rgba(45, 212, 191, 0.38);
+    border-radius: 999px;
+    padding: 7px 12px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-save:active { background: rgba(45, 212, 191, 0.28); }
+  .progress-wrap {
+    max-width: 780px;
+    margin: 12px auto 0;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.75rem;
+    margin-bottom: 5px;
+    color: #ccfbf1;
+  }
+  .progress-bar {
+    height: 7px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #14b8a6, #5eead4);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+  .controls {
+    max-width: 780px;
+    margin: 12px auto 0;
+    padding: 0 12px;
+  }
+  .filters {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .filters::-webkit-scrollbar { display: none; }
+  .pill {
+    flex: 0 0 auto;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    padding: 7px 13px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pill.active {
+    background: var(--accent-btn);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 8px 2px 12px;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .toggle-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .toggle-label input[type="checkbox"] {
+    accent-color: var(--accent);
+  }
+  .btn-reset {
+    background: none;
+    border: none;
+    color: #f87171;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 4px 6px;
+  }
+  main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .day-header {
+    padding: 13px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    background: var(--card-header);
+    border-bottom: 1px solid var(--border);
+  }
+  .day-header.collapsed { border-bottom: none; }
+  .day-title-wrap { min-width: 0; }
+  .day-badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent-dark);
+    background: var(--accent-light);
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+  .day-title {
+    font-size: 0.98rem;
+    font-weight: 700;
+    margin: 0;
+    color: var(--text);
+  }
+  .day-stay {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .day-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .day-count {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    background: var(--accent-light);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .chev {
+    font-size: 0.9rem;
+    color: var(--muted);
+    transition: transform 0.2s;
+  }
+  .day-header.collapsed .chev { transform: rotate(-90deg); }
+  .day-body { padding: 8px 12px 12px; }
+  .day-header.collapsed + .day-body { display: none; }
+  .tip-banner {
+    background: var(--warn-bg);
+    color: var(--warn);
+    border: 1px solid var(--warn-border);
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 0.76rem;
+    margin: 4px 0 10px;
+    font-weight: 500;
+  }
+  .stop-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 6px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .stop-item:last-of-type { border-bottom: none; }
+  .stop-item.done { opacity: 0.55; }
+  .stop-item.done .stop-title { text-decoration: line-through; color: var(--done); }
+  .stop-check {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: var(--accent);
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .stop-content { flex: 1; min-width: 0; }
+  .stop-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 2px;
+  }
+  .stop-time {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--accent-dark);
+    background: var(--accent-light);
+    padding: 2px 6px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  .stop-title {
+    font-size: 0.89rem;
+    font-weight: 650;
+    color: var(--text);
+  }
+  .stop-note {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .stop-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .map-link {
+    text-decoration: none;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--accent-dark);
+    border: 1px solid rgba(45, 212, 191, 0.35);
+    background: rgba(45, 212, 191, 0.08);
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .map-link:active { background: rgba(45, 212, 191, 0.2); }
+  .del-btn {
+    border: none;
+    background: none;
+    color: #9ca3af;
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+  .del-btn:hover { color: #f87171; }
+  .add-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .add-row input {
+    flex: 1;
+    border: 1px solid var(--border);
+    background: var(--input-bg);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+    outline: none;
+  }
+  .add-row input::placeholder { color: #5c736f; }
+  .add-row input:focus { border-color: var(--accent); }
+  .add-row button {
+    background: var(--accent-btn);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 0 13px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <h1>Kerala &amp; Kanyakumari NYE Itinerary</h1>
+      <div class="subtitle">Dec 25 – Jan 2 • Secunderabad → Kochi → Munnar → Thekkady → Alleppey → Varkala → Kovalam → Kanyakumari → Nagercoil</div>
+    </div>
+    <button class="btn-save" id="downloadBtn" title="Download offline copy">Save Offline</button>
+  </div>
+  <div class="progress-wrap">
+    <div class="progress-meta">
+      <span id="progressText">0 / 0 stops completed</span>
+      <span id="progressPct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+</header>
+
+<div class="controls">
+  <div class="filters" id="filterBar"></div>
+  <div class="toolbar">
+    <label class="toggle-label">
+      <input type="checkbox" id="hideDoneToggle" />
+      Hide completed stops
+    </label>
+    <button class="btn-reset" id="resetBtn">Reset progress</button>
+  </div>
+</div>
+
+<main id="itineraryRoot"></main>
+
+<script>
+const STORAGE_KEY = "kerala_nye_itinerary_final_v1";
+
+const DEFAULT_DATA = [
+  {
+    id: "dec25_26",
+    region: "Kochi",
+    badge: "Dec 25 – 26",
+    title: "Train Arrival, Fort Kochi & Marine Drive",
+    stay: "Stay: Hotel ~12 km from Ernakulam Junction",
+    tip: "Buffer tip: If leaving the hotel closer to 4:30 PM, skip the café stop on Princess Street and shorten Marine Drive to dinner near the jetty.",
+    stops: [
+      { id: "d26_1", time: "Dec 25 – 26", title: "Train: Secunderabad → Ernakulam", note: "Arrives Ernakulam around 1:00 PM on Dec 26.", map: "Ernakulam Junction Railway Station" },
+      { id: "d26_2", time: "1:00 – 2:00 PM", title: "Reach Hotel & Check In", note: "Cab/auto to hotel (~12 km; budget 40–50 min afternoon traffic).", map: "" },
+      { id: "d26_3", time: "2:00 – 3:15 PM", title: "Freshen Up & Quick Lunch", note: "Rest briefly after the overnight train and eat near the hotel.", map: "" },
+      { id: "d26_4", time: "3:15 – 4:00 PM", title: "Cab/Auto to High Court Water Metro", note: "Avoids peak evening road traffic to Fort Kochi.", map: "High Court Water Metro Terminal Kochi" },
+      { id: "d26_5", time: "4:00 – 4:25 PM", title: "Water Metro to Fort Kochi", note: "₹40/person, ~20–23 min boat ride. Buy at counter or Kochi One app.", map: "Fort Kochi Water Metro Terminal" },
+      { id: "d26_6", time: "4:25 – 5:45 PM", title: "Fort Kochi Walking Loop", note: "Vasco da Gama Square & Chinese Fishing Nets → optional St. Francis Church / Santa Cruz Basilica → Princess Street (stroll + quick café break).", map: "Princess Street Fort Kochi" },
+      { id: "d26_7", time: "5:45 – 6:45 PM", title: "Fort Kochi Beach Sunset", note: "Sunset around 6:05–6:15 PM in late December.", map: "Fort Kochi Beach" },
+      { id: "d26_8", time: "7:10 – 7:35 PM", title: "Return Water Metro to High Court", note: "Aim for 7:00–7:30 PM to avoid late queues (last boat ~8:55 PM).", map: "High Court Water Metro Terminal Kochi" },
+      { id: "d26_9", time: "7:40 – 8:45 PM", title: "Marine Drive Walk & Dinner", note: "Right beside the terminal; lit waterfront promenade & Rainbow Bridge, then back to hotel.", map: "Marine Drive Kochi" }
+    ]
+  },
+  {
+    id: "dec27",
+    region: "Munnar",
+    badge: "Dec 27",
+    title: "Kochi to Munnar (Athirappilly + Munnar Loop)",
+    stay: "Stay: Munnar Hotel",
+    tip: "Charpa & Vazhachal removed to save ~45–60 min. Do the Munnar loop by auto or local cab (farthest to nearest) to beat the 5:00 PM dam closures.",
+    stops: [
+      { id: "d27_1", time: "6:00 – 7:30 AM", title: "Drive Kochi → Ezhattumugham", note: "Early start; grab breakfast/tea on the way or pack something quick.", map: "Ezhattumugham Hanging Bridge" },
+      { id: "d27_2", time: "7:30 – 8:00 AM", title: "Ezhattumugham Hanging Bridge", note: "Quick bridge walk & morning photos.", map: "Ezhattumugham Hanging Bridge" },
+      { id: "d27_3", time: "8:00 – 8:40 AM", title: "Drive to Athirappilly Waterfalls", note: "Smooth forest road stretch.", map: "Athirappilly Waterfalls" },
+      { id: "d27_4", time: "8:40 – 9:45 AM", title: "Athirappilly Waterfalls", note: "Great morning light and lighter crowds than midday.", map: "Athirappilly Waterfalls" },
+      { id: "d27_5", time: "9:45 AM – 2:00 PM", title: "Drive Straight to Munnar", note: "Grab quick lunch near Adimali or as you enter Munnar.", map: "Munnar" },
+      { id: "d27_6", time: "2:00 – 2:45 PM", title: "Hotel Check-in & Freshen Up", note: "Drop bags and get ready for the evening loop.", map: "" },
+      { id: "d27_7", time: "2:45 – 5:30 PM", title: "Kundala Dam (1st Stop)", note: "Farthest stop (~20 km); closes ~5:00 PM.", map: "Kundala Dam Munnar" },
+      { id: "d27_8", time: "On return", title: "Echo Point (2nd Stop)", note: "Quick stop along the reservoir road back toward town.", map: "Echo Point Munnar" },
+      { id: "d27_9", time: "4:15 – 4:30 PM", title: "Mattupetty Dam & Speed Boating (3rd Stop)", note: "Reach before 4:30–5:00 PM cutoff for boating.", map: "Mattupetty Dam Munnar" },
+      { id: "d27_10", time: "Sunset", title: "Photo Point (4th Stop)", note: "Open roadside tea-garden viewpoint near Munnar (no closing gate).", map: "Photo Point Munnar" },
+      { id: "d27_11", time: "6:00 PM onwards", title: "Dinner & Rest at Hotel", note: "Evenings in Munnar drop sharply in temperature after sunset.", map: "" }
+    ]
+  },
+  {
+    id: "dec28",
+    region: "Thekkady",
+    badge: "Dec 28",
+    title: "Munnar to Thekkady (Elephant Ride & Periyar)",
+    stay: "Stay: Directly opposite Periyar National Park Ticket Office",
+    tip: "Priority: Elephant ride first (400 m walk). At 1:55 PM sharp, walk across to the ticket counter and buy the 3:30 PM boating ticket FIRST before park entry & shuttle.",
+    stops: [
+      { id: "d28_1", time: "8:00 – 11:30 AM", title: "Drive Munnar → Thekkady", note: "~90–110 km (3–4 hrs ghat roads). Optional quick spice garden stop only if ahead of schedule.", map: "Periyar National Park Ticket Office Thekkady" },
+      { id: "d28_2", time: "11:30 AM – 12:00 PM", title: "Hotel Check-in & Freshen Up", note: "Stay is directly opposite the Periyar ticket office.", map: "" },
+      { id: "d28_3", time: "12:00 – 1:15 PM", title: "Elephant Camp Ride (Main Priority)", note: "400 m walk from stay (open 7 AM – 8:30 PM). Skip shower unless carrying spare clothes.", map: "Elephant Camp Thekkady Anavachal Road" },
+      { id: "d28_4", time: "1:15 – 1:55 PM", title: "Quick Lunch near Stay", note: "Keep govt photo ID, UPI, and cash ready for the counter.", map: "" },
+      { id: "d28_5", time: "1:55 – 2:00 PM", title: "Periyar Ticket Counter (SHARP)", note: "Buy: (1) 3:30 PM Boating ticket first, (2) Park entry (~₹45), (3) Round-trip shuttle bus (~₹60).", map: "Periyar National Park Ticket Office Thekkady" },
+      { id: "d28_6", time: "2:30 – 3:00 PM", title: "Forest Shuttle Bus to Boat Landing", note: "~4 km ride inside the reserve.", map: "Periyar Lake Boat Landing" },
+      { id: "d28_7", time: "3:30 – 5:00 PM", title: "Periyar Lake Boating", note: "1.5-hour wildlife cruise.", map: "Periyar Lake Thekkady" },
+      { id: "d28_8", time: "5:00 – 5:45 PM", title: "Shuttle Back & Freshen Up", note: "Quick break at hotel before walking/auto (1 km) to shows.", map: "" },
+      { id: "d28_9", time: "6:00 – 8:00 PM", title: "Mudra Cultural Centre Shows", note: "Kalaripayattu & Kathakali (1 km from stay). Confirm exact late-Dec slot order at check-in.", map: "Mudra Cultural Centre Thekkady" },
+      { id: "d28_10", time: "8:15 PM onwards", title: "Dinner & Rest", note: "Eat nearby in Kumily/Thekkady Road and walk back.", map: "" }
+    ]
+  },
+  {
+    id: "dec29",
+    region: "Alleppey",
+    badge: "Dec 29",
+    title: "Thekkady to Alleppey (Backwaters & Beach)",
+    stay: "Stay: Near Alappuzha (Alleppey) Beach",
+    tip: "Tuesday bonus: Alappuzha Light House is open (2:00–5:00 PM). If coming via Changanassery, pass through Veliyanad Road on the way in.",
+    stops: [
+      { id: "d29_1", time: "7:30 – 11:45 AM", title: "Drive Thekkady → Alleppey", note: "3.5–4.5 hrs; grab breakfast on the way.", map: "Alappuzha" },
+      { id: "d29_2", time: "11:45 AM – 1:00 PM", title: "Check-in & Kerala Lunch", note: "Drop bags near the beach, freshen up, and have lunch.", map: "" },
+      { id: "d29_3", time: "1:15 – 2:30 PM", title: "Veliyanad Road", note: "Scenic stretch with paddy fields and water channels on both sides (skip if covered on drive in).", map: "Alappuzha Veliyanad Road" },
+      { id: "d29_4", time: "2:45 – 4:15 PM", title: "Backwaters: Shikara Ride or Kayaking", note: "1.5–2 hrs from Punnamada Finishing Point. Bring spare dry clothes & waterproof pouch if kayaking.", map: "Punnamada Finishing Point Alappuzha" },
+      { id: "d29_5", time: "4:30 – 5:00 PM", title: "Alappuzha Light House", note: "Open Tue–Sun 2:00–5:00 PM; reach by 4:30 PM for sea & backwater views.", map: "Alappuzha Lighthouse" },
+      { id: "d29_6", time: "5:00 – 6:30 PM", title: "Alappuzha Beach Sunset", note: "Walk by the old pier and catch sunset (~6:05–6:15 PM) near your stay.", map: "Alappuzha Beach" },
+      { id: "d29_7", time: "7:00 PM onwards", title: "Dinner & Rest", note: "Dinner near beach or town, walk back to stay.", map: "" }
+    ]
+  },
+  {
+    id: "dec30",
+    region: "Varkala",
+    badge: "Dec 30",
+    title: "Alleppey to Varkala via Jatayu Earth's Center",
+    stay: "Stay: Near Varkala Cliff",
+    tip: "Jatayu cable car has NO online booking — counter only (~₹550–₹650/person). Carry cash + UPI. Status helpline: +91 97784 14178.",
+    stops: [
+      { id: "d30_1", time: "7:30 – 10:45 AM", title: "Drive Alleppey → Jatayu Earth's Center", note: "3–3.5 hrs; breakfast on the way. Early arrival beats NYE week queues.", map: "Jatayu Earth's Center" },
+      { id: "d30_2", time: "10:45 AM – 1:15 PM", title: "Explore Jatayu Earth's Center", note: "Cable car (or 826-step walkway backup) up to the sculpture & hilltop views.", map: "Jatayu Earth's Center" },
+      { id: "d30_3", time: "1:15 – 2:00 PM", title: "Quick Lunch", note: "Near Chadayamangalam, or pack snacks and eat in Varkala.", map: "" },
+      { id: "d30_4", time: "2:00 – 3:15 PM", title: "Drive to Varkala Cliff", note: "1–1.5 hrs drive.", map: "Varkala Cliff" },
+      { id: "d30_5", time: "3:15 – 4:15 PM", title: "Check-in & Freshen Up", note: "Rest briefly at your stay near Varkala Cliff.", map: "" },
+      { id: "d30_6", time: "4:30 – 5:15 PM", title: "Thiruvambadi Black Beach", note: "Quieter dark-sand cove just north of the main cliff.", map: "Thiruvambadi Black Beach Varkala" },
+      { id: "d30_7", time: "5:15 – 6:30 PM", title: "Varkala / Papanasam Beach Sunset", note: "Sunset around 6:05–6:15 PM.", map: "Varkala Beach" },
+      { id: "d30_8", time: "6:45 PM onwards", title: "Varkala Cliff Evening & Dinner", note: "Stroll cliffside lane, shops, live music & dinner.", map: "Varkala Cliff" }
+    ]
+  },
+  {
+    id: "dec31",
+    region: "Kovalam",
+    badge: "Dec 31 • NYE",
+    title: "Varkala to Kovalam (Azhimala & NYE Party)",
+    stay: "Stay: Near Kovalam Beach (NYE Party Booked)",
+    tip: "Padmanabhaswamy Temple removed for a relaxed morning. Azhimala Shiva Temple reopens ~5:00 PM — perfect for sunset!",
+    stops: [
+      { id: "d31_1", time: "Morning – 9:30 AM", title: "Relaxed Breakfast & Check-out", note: "Optional final morning stroll along Varkala Cliff.", map: "" },
+      { id: "d31_2", time: "9:30 – 11:30 AM", title: "Drive Varkala → Kovalam", note: "~60 km, typically 1.5–2 hrs.", map: "Kovalam Beach" },
+      { id: "d31_3", time: "11:30 AM – 4:15 PM", title: "Check-in, Lunch & Rest", note: "Recharge at your stay near Kovalam Beach before New Year's Eve.", map: "" },
+      { id: "d31_4", time: "4:30 – 6:15 PM", title: "Azhimala Shiva Temple & Statue", note: "20–25 min south of Kovalam; ~₹20 statue base ticket. Sunset views over the sea.", map: "Azhimala Shiva Temple" },
+      { id: "d31_5", time: "6:30 – 7:30 PM", title: "Freshen Up for NYE", note: "Return to hotel and get ready for the night.", map: "" },
+      { id: "d31_6", time: "8:00 PM onwards", title: "Kovalam Beach New Year's Eve Party", note: "Keep booked party QR/confirmation ready. Happy New Year!", map: "Kovalam Beach" }
+    ]
+  },
+  {
+    id: "jan1_2",
+    region: "Kanyakumari",
+    badge: "Jan 1 – 2",
+    title: "Kovalam → Kanyakumari → Nagercoil Return",
+    stay: "Stay: Near Kanyakumari Railway Station (~30–40 min to Nagercoil Jn)",
+    tip: "On Jan 1, consider the ~₹300 Special Entry ferry ticket to skip long holiday queues. Return train departs from Nagercoil Jn (NCJ) to Kacheguda on Jan 2.",
+    stops: [
+      { id: "j1_1", time: "Jan 1 • 8:30 – 9:15 AM", title: "Breakfast & Check-out (Kovalam)", note: "Un-rushed morning after NYE.", map: "" },
+      { id: "j1_2", time: "9:15 – 11:45 AM", title: "Drive Kovalam → Kanyakumari", note: "~80–85 km, typically 2–2.5 hrs.", map: "Kanyakumari" },
+      { id: "j1_3", time: "11:45 AM – 12:15 PM", title: "Check-in near Kanyakumari Rly Station", note: "Drop bags and freshen up before heading to the jetty.", map: "Kanyakumari Railway Station" },
+      { id: "j1_4", time: "12:15 – 2:45 PM", title: "Vivekananda Rock, Glass Bridge & Thiruvalluvar Statue", note: "Poompuhar ferry (last slots ~3:00–3:30 PM). Backup if rough sea: Vattakottai Fort & Suchindram Temple.", map: "Vivekananda Rock Memorial Kanyakumari" },
+      { id: "j1_5", time: "2:45 – 3:45 PM", title: "Lunch near Jetty / Main Road", note: "Quick break before shoreline sights.", map: "" },
+      { id: "j1_6", time: "3:45 – 5:30 PM", title: "Shoreline Sightseeing", note: "Triveni Sangam, Gandhi & Kamarajar Mandapam, Bhagavathy Amman Temple (reopens 4 PM; men shirts/banians off, no phones).", map: "Triveni Sangam Kanyakumari" },
+      { id: "j1_7", time: "5:30 – 6:30 PM", title: "Kanyakumari Sunset Point", note: "Sunset around 6:10–6:20 PM.", map: "Kanyakumari Sunset View Point" },
+      { id: "j1_8", time: "6:45 PM onwards", title: "Dinner & Rest at Stay", note: "Eat near Main Road/station, pack up for morning.", map: "" },
+      { id: "j2_1", time: "Jan 2 • Morning", title: "Leave for Nagercoil Junction (NCJ)", note: "Start at least 1 hr before train departure (~30–40 min drive, ~20 km).", map: "Nagercoil Junction Railway Station" },
+      { id: "j2_2", time: "Jan 2", title: "Return Train: Nagercoil Jn → Kacheguda", note: "Double-check exact departure time on ticket.", map: "Nagercoil Junction Railway Station" }
+    ]
+  }
+];
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { checked: {}, customStops: {}, collapsed: {}, filter: "All", hideDone: false };
+}
+
+let state = loadState();
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function getAllStops(day) {
+  return [...day.stops, ...(state.customStops[day.id] || [])];
+}
+
+function renderFilters() {
+  const bar = document.getElementById("filterBar");
+  const regions = ["All", ...new Set(DEFAULT_DATA.map(d => d.region))];
+  bar.innerHTML = regions.map(r =>
+    `<button class="pill ${state.filter === r ? "active" : ""}" data-region="${r}">${r}</button>`
+  ).join("");
+  bar.querySelectorAll(".pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.filter = btn.dataset.region;
+      saveState();
+      render();
+    });
+  });
+}
+
+function render() {
+  renderFilters();
+  document.getElementById("hideDoneToggle").checked = !!state.hideDone;
+
+  const root = document.getElementById("itineraryRoot");
+  let total = 0, doneCount = 0;
+
+  DEFAULT_DATA.forEach(d => {
+    getAllStops(d).forEach(s => {
+      total++;
+      if (state.checked[s.id]) doneCount++;
+    });
+  });
+
+  const pct = total ? Math.round((doneCount / total) * 100) : 0;
+  document.getElementById("progressText").textContent = `${doneCount} / ${total} stops completed`;
+  document.getElementById("progressPct").textContent = `${pct}%`;
+  document.getElementById("progressFill").style.width = `${pct}%`;
+
+  const visibleDays = state.filter === "All"
+    ? DEFAULT_DATA
+    : DEFAULT_DATA.filter(d => d.region === state.filter);
+
+  root.innerHTML = visibleDays.map(day => {
+    const stops = getAllStops(day);
+    const dayDone = stops.filter(s => state.checked[s.id]).length;
+    const isCollapsed = !!state.collapsed[day.id];
+    const shownStops = state.hideDone ? stops.filter(s => !state.checked[s.id]) : stops;
+
+    const stopsHtml = shownStops.length
+      ? shownStops.map(s => {
+          const isCustom = !day.stops.some(orig => orig.id === s.id);
+          const mapUrl = s.map ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.map)}` : "";
+          return `
+            <div class="stop-item ${state.checked[s.id] ? "done" : ""}">
+              <input class="stop-check" type="checkbox" data-id="${s.id}" ${state.checked[s.id] ? "checked" : ""} />
+              <div class="stop-content">
+                <div class="stop-top">
+                  ${s.time ? `<span class="stop-time">${escapeHtml(s.time)}</span>` : ""}
+                  <span class="stop-title">${escapeHtml(s.title)}</span>
+                </div>
+                ${s.note ? `<div class="stop-note">${escapeHtml(s.note)}</div>` : ""}
+              </div>
+              <div class="stop-actions">
+                ${mapUrl ? `<a class="map-link" href="${mapUrl}" target="_blank" rel="noopener">Maps</a>` : ""}
+                ${isCustom ? `<button class="del-btn" data-day="${day.id}" data-id="${s.id}" title="Delete">✕</button>` : ""}
+              </div>
+            </div>`;
+        }).join("")
+      : `<div class="stop-note" style="padding:12px 6px;text-align:center;">All stops completed for this day.</div>`;
+
+    return `
+      <section class="day-card">
+        <div class="day-header ${isCollapsed ? "collapsed" : ""}" data-toggle="${day.id}">
+          <div class="day-title-wrap">
+            <span class="day-badge">${escapeHtml(day.badge)}</span>
+            <h2 class="day-title">${escapeHtml(day.title)}</h2>
+            <div class="day-stay">${escapeHtml(day.stay)}</div>
+          </div>
+          <div class="day-right">
+            <span class="day-count">${dayDone}/${stops.length}</span>
+            <span class="chev">▾</span>
+          </div>
+        </div>
+        <div class="day-body">
+          ${day.tip ? `<div class="tip-banner">${escapeHtml(day.tip)}</div>` : ""}
+          ${stopsHtml}
+          <form class="add-row" data-day="${day.id}">
+            <input type="text" placeholder="Add a custom stop or note..." required />
+            <button type="submit">Add</button>
+          </form>
+        </div>
+      </section>`;
+  }).join("");
+
+  root.querySelectorAll(".day-header").forEach(hdr => {
+    hdr.addEventListener("click", () => {
+      const id = hdr.dataset.toggle;
+      state.collapsed[id] = !state.collapsed[id];
+      saveState();
+      render();
+    });
+  });
+
+  root.querySelectorAll(".stop-check").forEach(cb => {
+    cb.addEventListener("change", () => {
+      state.checked[cb.dataset.id] = cb.checked;
+      saveState();
+      render();
+    });
+  });
+
+  root.querySelectorAll(".del-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const dayId = btn.dataset.day;
+      const id = btn.dataset.id;
+      state.customStops[dayId] = (state.customStops[dayId] || []).filter(s => s.id !== id);
+      delete state.checked[id];
+      saveState();
+      render();
+    });
+  });
+
+  root.querySelectorAll(".add-row").forEach(form => {
+    form.addEventListener("submit", e => {
+      e.preventDefault();
+      const input = form.querySelector("input");
+      const val = input.value.trim();
+      if (!val) return;
+      const dayId = form.dataset.day;
+      state.customStops[dayId] = state.customStops[dayId] || [];
+      state.customStops[dayId].push({
+        id: "c_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        time: "Note",
+        title: val,
+        note: "",
+        map: ""
+      });
+      input.value = "";
+      saveState();
+      render();
+    });
+  });
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  }[m]));
+}
+
+document.getElementById("hideDoneToggle").addEventListener("change", e => {
+  state.hideDone = e.target.checked;
+  saveState();
+  render();
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (!confirm("Clear all checked stops? (Your custom notes will stay.)")) return;
+  state.checked = {};
+  saveState();
+  render();
+});
+
+document.getElementById("downloadBtn").addEventListener("click", () => {
+  const blob = new Blob([document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Kerala_Kanyakumari_Itinerary_Dec25_Jan2-v2.html";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+});
+
+render();
+</script>
+</body>
+</html>
